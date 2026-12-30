@@ -1,7 +1,11 @@
 """Hardware configuration shared by both local LeKiwi processes."""
 from pathlib import Path
 
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig
+if __package__:
+    from .camera_settings import FPS, get_camera_configs
+else:
+    from camera_settings import FPS, get_camera_configs
+
 from lerobot.robots.lekiwi import LeKiwiClientConfig
 from lerobot.robots.lekiwi.config_lekiwi import LeKiwiConfig
 from lerobot.teleoperators.so100_leader import SO100LeaderConfig
@@ -11,15 +15,6 @@ LEADER_ID = "cleaner_leader"
 FOLLOWER_ID = "cleaner_lekiwi_v2"
 LEADER_PORT = "/dev/ttyACM1"
 FOLLOWER_PORT = "/dev/ttyACM0"
-CAMERAS = {"front": "/dev/video0", "wrist": "/dev/video2"}
-FPS = 30
-
-
-def cameras():
-    return {
-        name: OpenCVCameraConfig(index_or_path=device, fps=FPS, width=640, height=480)
-        for name, device in CAMERAS.items()
-    }
 
 
 def leader_config():
@@ -36,7 +31,7 @@ def follower_config():
         id=FOLLOWER_ID,
         calibration_dir=CALIBRATION_DIR / "robots/lekiwi",
         max_relative_target=5.0,
-        cameras=cameras(),
+        cameras=get_camera_configs(),
     )
 
 
@@ -45,5 +40,5 @@ def client_config():
         remote_ip="127.0.0.1",
         id=FOLLOWER_ID,
         calibration_dir=CALIBRATION_DIR / "robots/lekiwi",
-        cameras=cameras(),
+        cameras=get_camera_configs(),
     )
