@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 robot/outputs/
+/.local-stack/
+/camera-check/
+/deployment/stacking-replay.npz
+/stacking-local.zip

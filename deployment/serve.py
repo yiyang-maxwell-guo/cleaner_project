@@ -1,4 +1,4 @@
-"""Run in the pinned OpenPI environment. Bind only to the laptop loopback."""
+"""Run in the pinned OpenPI environment. Bind only to the local loopback."""
 import argparse
 import hashlib
 import json
@@ -55,6 +55,7 @@ def main():
                     raise ValueError("Invalid arm or base output")
                 print(i, actions.shape, np.mean(abs(actions[:, :6] - samples["action"][i, :, :6])), flush=True)
         return
+    print("Policy loaded. Serving on 127.0.0.1:8000", flush=True)
     WebsocketPolicyServer(policy, host="127.0.0.1", port=8000,
                           metadata={"revision": REV, "config": CONFIG}).serve_forever()
 

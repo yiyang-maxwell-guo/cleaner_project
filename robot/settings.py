@@ -1,4 +1,5 @@
 """Hardware configuration shared by both local LeKiwi processes."""
+import os
 from pathlib import Path
 
 if __package__:
@@ -27,7 +28,7 @@ def leader_config():
 
 def follower_config():
     return LeKiwiConfig(
-        port=FOLLOWER_PORT,
+        port=os.getenv("LEKIWI_PORT", FOLLOWER_PORT),
         id=FOLLOWER_ID,
         calibration_dir=CALIBRATION_DIR / "robots/lekiwi",
         max_relative_target=5.0,
